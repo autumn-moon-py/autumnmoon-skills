@@ -4,7 +4,7 @@ A Claude Code skill for converting PDFs and documents using [MinerU](https://min
 
 ## What it does
 
-Converts PDF, images, and Office documents to Markdown, Word, HTML, LaTeX, or plain text. Also handles OCR for scanned documents and supports 80+ languages.
+Extracts PDF, images, and Office documents to Markdown, Word, HTML, LaTeX, or plain text. It probes the PDF text layer first and extracts locally when the text is readable; MinerU OCR is used for scans and broken font encodings. Supports 80+ languages.
 
 ## Install
 
@@ -21,7 +21,7 @@ Just talk to Claude naturally:
 - "Extract the tables from this PDF"
 - "Convert report.pdf to Word"
 
-Claude will automatically use `mineru-open-api` to extract the document and help you with what you need.
+Claude will check the PDF's text layer first, extract locally when possible, and fall back to `mineru-open-api` only when OCR or server-side layout analysis is needed.
 
 ## Two modes
 
@@ -30,7 +30,7 @@ Claude will automatically use `mineru-open-api` to extract the document and help
 | `flash-extract` | Quick reads, no auth needed | 10 MB / 20 pages |
 | `extract` | Full fidelity, images, batch | 200 MB / 600 pages |
 
-`flash-extract` is used by default. Run `mineru-open-api auth` to unlock `extract` mode.
+For documents that need OCR, `flash-extract` is the default. Run `mineru-open-api auth` to unlock `extract` mode.
 
 ## Output formats
 
